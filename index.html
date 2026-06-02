@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario y Ejercicios de Fórmulas Excel - Informática Aplicada 2°2°</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --text-light: #e0e0e0;
+            --text-dark: #1a1a1a;
+            --bg-dark: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --border: #00ff88;
+            --gray: #404040;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            z-index: 1000;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5em;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .instructions strong {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .glosario-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 3px solid var(--primary);
+            border-radius: 2px;
+        }
+
+        .term {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .definition {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .example {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 2px;
+            font-size: 0.95em;
+            color: var(--primary);
+            overflow-x: auto;
+        }
+
+        .ejercicio {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+        }
+
+        .ejercicio-numero {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .ejercicio-titulo {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .ejercicio-contenido {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .tabla-ejercicio {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.5);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95em;
+        }
+
+        .tabla-ejercicio th,
+        .tabla-ejercicio td {
+            border: 1px solid var(--gray);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .tabla-ejercicio th {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .respuesta-espacio {
+            border-bottom: 2px dotted var(--gray);
+            height: 40px;
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 5px;
+        }
+
+        .toggle-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 15px;
+            margin-top: 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'IBM Plex Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        .solucion {
+            display: none;
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 3px solid var(--primary);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        .solucion.visible {
+            display: block;
+        }
+
+        .solucion-titulo {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .solucion-contenido {
+            color: var(--text-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95em;
+        }
+
+        .contexto-acpi {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 3px solid var(--primary);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 2px;
+            font-size: 0.95em;
+        }
+
+        .contexto-acpi strong {
+            color: var(--primary);
+        }
+
+        .dificultad {
+            display: inline-block;
+            font-size: 0.85em;
+            padding: 3px 8px;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--primary);
+            border-radius: 2px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .dificultad.media {
+            background: rgba(255, 200, 0, 0.2);
+            color: #ffc800;
+        }
+
+        .dificultad.alta {
+            background: rgba(255, 100, 0, 0.2);
+            color: #ff6400;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+
+        .footer-link {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            section {
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            section, .ejercicio {
+                background: white;
+                border: 1px solid #000;
+                page-break-inside: avoid;
+            }
+
+            .toggle-btn {
+                display: none;
+            }
+
+            .solucion {
+                display: block;
+                background: white;
+            }
+
+            h1, h2, .term, .dificultad, .solucion-titulo {
+                color: #000;
+            }
+
+            .progress-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+
+    <header>
+        <h1>Glosario y Ejercicios</h1>
+        <div class="subtitle">Fórmulas en Excel · Informática Aplicada 2°2°</div>
+        <div class="subtitle">Escuela Industrial N°9 «15 de Noviembre»</div>
+    </header>
+
+    <div class="instructions">
+        <strong>Instrucciones:</strong>
+        <p>Esta actividad es para hacer EN PAPEL (cuaderno o papel aparte). Leé cada ejercicio, escribí tu respuesta en los espacios punteados, y luego podés verificar presionando "Ver solución". Si no tenés computadora, podés ver esto en tu celular o pedile al profe que lo imprima.</p>
+    </div>
+
+    <main>
+        <!-- SECCIÓN 1: GLOSARIO -->
+        <section>
+            <h2>Glosario Técnico</h2>
+            <p style="margin-bottom: 20px; color: var(--text-light);">Copiá estos términos en tu cuaderno y aprendé las definiciones.</p>
+
+            <div class="glosario-item">
+                <div class="term">FÓRMULA</div>
+                <div class="definition">Instrucción que comienza con el símbolo = y le dice a Excel que calcule algo automáticamente.</div>
+                <div class="example">=A1+B1</div>
+            </div>
+
+            <div class="glosario-item">
+                <div class="term">REFERENCIA DE CELDA</div>
+                <div class="definition">El "nombre" de una casilla en Excel. Se escribe con la letra de la columna + el número de la fila.</div>
+                <div class="example">A1, B3, C10, D2</div>
+            </div>
+
+            <div class="glosario-item">
+                <div class="term">OPERADOR</div>
+                <div class="definition">Símbolo que indica QUÉ operación hacer con los números.</div>
+                <div class="example">+ (suma) · - (resta) · * (multiplicación) · / (división)</div>
+            </div>
+
+            <div class="glosario-item">
+                <div class="term">FUNCIÓN</div>
+                <div class="definition">Fórmula predefinida que hace cálculos especiales. Ejemplos: SUM (suma), AVERAGE (promedio), MAX (máximo).</div>
+                <div class="example">=SUM(A1:A10)  =AVERAGE(B2:B5)</div>
+            </div>
+
+            <div class="glosario-item">
+                <div class="term">RANGO</div>
+                <div class="definition">Un grupo de celdas consecutivas. Se escribe con la primera y la última, separadas por dos puntos (:).</div>
+                <div class="example">A1:A5 (desde A1 hasta A5)</div>
+            </div>
+
+            <div class="glosario-item">
+                <div class="term">ARGUMENTOS</div>
+                <div class="definition">Los "datos" que le pasamos a una función entre paréntesis. Son lo que la función necesita para calcular.</div>
+                <div class="example">=SUM(A1:A10) — Los argumentos son: A1:A10</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: EJERCICIOS -->
+        <section>
+            <h2>Ejercicios para Hacer en Papel</h2>
+
+            <!-- EJERCICIO 1 -->
+            <div class="ejercicio">
+                <div class="ejercicio-numero">Ejercicio 1: Suma Básica <span class="dificultad">Fácil</span></div>
+                <div class="ejercicio-titulo">Una fábrica (ACPI) produce en 3 días:</div>
+
+                <table class="tabla-ejercicio">
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Producción (unidades)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lunes</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td>Martes</td>
+                            <td>120</td>
+                        </tr>
+                        <tr>
+                            <td>Miércoles</td>
+                            <td>200</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ejercicio-contenido">
+                    <strong>Pregunta:</strong> ¿Qué fórmula escribirías en Excel para calcular el TOTAL de producción de los 3 días?
+                    <div class="respuesta-espacio"></div>
+
+                    <div class="contexto-acpi">
+                        <strong>Ayuda:</strong> Si los números están en las celdas A2, A3 y A4, podés usar SUM o sumar manualmente con +
+                    </div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleSolucion(this)">Ver solución</button>
+                <div class="solucion">
+                    <div class="solucion-titulo">Solución:</div>
+                    <div class="solucion-contenido">
+                        =SUM(A2:A4)<br>
+                        o también: =A2+A3+A4<br>
+                        Resultado: 470 unidades
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIO 2 -->
+            <div class="ejercicio">
+                <div class="ejercicio-numero">Ejercicio 2: Multiplicación <span class="dificultad">Fácil</span></div>
+                <div class="ejercicio-titulo">Presupuesto de una obra (MMO):</div>
+
+                <table class="tabla-ejercicio">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cemento (bolsas)</td>
+                            <td>100</td>
+                            <td>$500</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ejercicio-contenido">
+                    <strong>Pregunta:</strong> ¿Qué fórmula escribirías para calcular el costo TOTAL del cemento?
+                    <div class="respuesta-espacio"></div>
+
+                    <div class="contexto-acpi">
+                        <strong>Ayuda:</strong> Costo Total = Cantidad × Precio unitario
+                    </div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleSolucion(this)">Ver solución</button>
+                <div class="solucion">
+                    <div class="solucion-titulo">Solución:</div>
+                    <div class="solucion-contenido">
+                        =A2*B2 (suponiendo que 100 está en A2 y 500 en B2)<br>
+                        o directamente: =100*500<br>
+                        Resultado: $50,000
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIO 3 -->
+            <div class="ejercicio">
+                <div class="ejercicio-numero">Ejercicio 3: Operaciones Combinadas <span class="dificultad media">Media</span></div>
+                <div class="ejercicio-titulo">Control de ingresos y egresos (ACPI):</div>
+
+                <table class="tabla-ejercicio">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ingresos por ventas</td>
+                            <td>5000</td>
+                        </tr>
+                        <tr>
+                            <td>Gastos operacionales</td>
+                            <td>2000</td>
+                        </tr>
+                        <tr>
+                            <td>Gastos de personal</td>
+                            <td>1500</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ejercicio-contenido">
+                    <strong>Pregunta:</strong> ¿Qué fórmula escribirías para calcular la GANANCIA NETA? (Ingresos - Gastos operacionales - Gastos de personal)
+                    <div class="respuesta-espacio"></div>
+
+                    <div class="contexto-acpi">
+                        <strong>Ayuda:</strong> Ganancia = Entrada - Salida 1 - Salida 2
+                    </div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleSolucion(this)">Ver solución</button>
+                <div class="solucion">
+                    <div class="solucion-titulo">Solución:</div>
+                    <div class="solucion-contenido">
+                        =A2-A3-A4 (o =5000-2000-1500)<br>
+                        o también: =5000-(2000+1500)<br>
+                        Resultado: $1,500
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIO 4 -->
+            <div class="ejercicio">
+                <div class="ejercicio-numero">Ejercicio 4: Función AVERAGE (Promedio) <span class="dificultad media">Media</span></div>
+                <div class="ejercicio-titulo">Rendimiento semanal de máquinas (ACPI):</div>
+
+                <table class="tabla-ejercicio">
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Rendimiento (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lunes</td>
+                            <td>85</td>
+                        </tr>
+                        <tr>
+                            <td>Martes</td>
+                            <td>90</td>
+                        </tr>
+                        <tr>
+                            <td>Miércoles</td>
+                            <td>88</td>
+                        </tr>
+                        <tr>
+                            <td>Jueves</td>
+                            <td>92</td>
+                        </tr>
+                        <tr>
+                            <td>Viernes</td>
+                            <td>89</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ejercicio-contenido">
+                    <strong>Pregunta:</strong> ¿Qué fórmula escribirías para calcular el rendimiento PROMEDIO de la semana?
+                    <div class="respuesta-espacio"></div>
+
+                    <div class="contexto-acpi">
+                        <strong>Ayuda:</strong> Usá la función AVERAGE (o PROMEDIO en español)
+                    </div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleSolucion(this)">Ver solución</button>
+                <div class="solucion">
+                    <div class="solucion-titulo">Solución:</div>
+                    <div class="solucion-contenido">
+                        =AVERAGE(B2:B6)<br>
+                        o en español: =PROMEDIO(B2:B6)<br>
+                        Resultado: 88.8%
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIO 5 -->
+            <div class="ejercicio">
+                <div class="ejercicio-numero">Ejercicio 5: Desafío Integrador <span class="dificultad alta">Difícil</span></div>
+                <div class="ejercicio-titulo">Presupuesto completo de una mini-obra (MMO):</div>
+
+                <table class="tabla-ejercicio">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unit.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ladrillo</td>
+                            <td>1000</td>
+                            <td>$5</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <td>Cemento</td>
+                            <td>50</td>
+                            <td>$100</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <td>Arena</td>
+                            <td>20</td>
+                            <td>$200</td>
+                            <td>?</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><strong>TOTAL PRESUPUESTO</strong></td>
+                            <td>?</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ejercicio-contenido">
+                    <strong>Pregunta A:</strong> ¿Qué fórmula escribirías para calcular el Subtotal del Ladrillo?
+                    <div class="respuesta-espacio"></div>
+
+                    <strong>Pregunta B:</strong> ¿Qué fórmula escribirías para calcular el TOTAL del presupuesto (suma de todos los subtotales)?
+                    <div class="respuesta-espacio"></div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleSolucion(this)">Ver solución</button>
+                <div class="solucion">
+                    <div class="solucion-titulo">Solución A (Subtotal Ladrillo):</div>
+                    <div class="solucion-contenido">
+                        =B2*C2 (1000 * 5 = $5,000)
+                    </div>
+
+                    <div class="solucion-titulo" style="margin-top: 10px;">Solución B (TOTAL):</div>
+                    <div class="solucion-contenido">
+                        =D2+D3+D4 (suma de subtotales)<br>
+                        o: =SUM(D2:D4)<br>
+                        <br>
+                        Cálculo:<br>
+                        Ladrillo: 1000 × 5 = $5,000<br>
+                        Cemento: 50 × 100 = $5,000<br>
+                        Arena: 20 × 200 = $4,000<br>
+                        TOTAL: $14,000
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: REFLEXIÓN -->
+        <section>
+            <h2>Reflexión Final</h2>
+            <div class="ejercicio-contenido">
+                <p><strong>Pregunta de reflexión (escribí en tu cuaderno):</strong></p>
+                <p>¿Por qué crees que es útil usar fórmulas en Excel en lugar de calcular todo a mano? Pensá en una situación real de tu futuro trabajo donde las usarías.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Prof. Pablo Limardo · Jefatura ACPI · Escuela Industrial N°9 «15 de Noviembre»</p>
+        <p style="margin-top: 10px; font-size: 0.85em;">Para ver esta actividad en tu celular, abrí el enlace del GitHub Pages que compartió el profe.</p>
+    </footer>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.querySelector('.progress-bar').style.width = scrollPercent + '%';
+        });
+
+        // Toggle soluciones
+        function toggleSolucion(btn) {
+            const solucion = btn.nextElementSibling;
+            solucion.classList.toggle('visible');
+            btn.textContent = solucion.classList.contains('visible') ? 'Ocultar solución' : 'Ver solución';
+        }
+
+        // Cargar fuentes
+        const link = document.createElement('link');
+        link.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap';
+        link.rel = 'stylesheet';
+        document.head.appendChild(link);
+
+        // Fallback para Orbitron
+        const orbitronLink = document.createElement('link');
+        orbitronLink.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap';
+        orbitronLink.rel = 'stylesheet';
+        document.head.appendChild(orbitronLink);
+    </script>
+</body>
+</html>
